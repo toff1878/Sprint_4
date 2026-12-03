@@ -24,7 +24,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	}
 	stepsNumber, err := strconv.Atoi(splitString[0])
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, fmt.Errorf("invalid steps format: %w", err)
 	}
 	if stepsNumber <= 0 {
 		return 0, 0, errors.New("число шагов не может быть отрицательным или равняться нулю")
